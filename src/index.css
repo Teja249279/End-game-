@@ -1,0 +1,155 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+body {
+  background-color: #000;
+  color: #0ff;
+  font-family: 'Share Tech Mono', monospace;
+  overflow: hidden;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.crt::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(
+      rgba(18, 16, 16, 0) 50%,
+      rgba(0, 0, 0, 0.25) 50%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 0, 255, 0.05),
+      rgba(0, 255, 255, 0.03),
+      rgba(0, 0, 255, 0.05)
+    );
+  z-index: 50;
+  background-size: 100% 2px, 3px 100%;
+  pointer-events: none;
+}
+
+.noise {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 51;
+  opacity: 0.15;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.tear-layer {
+  animation: tear 6s infinite linear;
+}
+
+@keyframes tear {
+  0%, 88% { transform: skewX(0deg); filter: none; }
+  90% { transform: skewX(-15deg); filter: hue-rotate(90deg); }
+  91% { transform: skewX(10deg); filter: invert(0.8); }
+  92% { transform: skewX(-5deg); filter: hue-rotate(180deg); }
+  93%, 100% { transform: skewX(0deg); filter: none; }
+}
+
+.glitch {
+  position: relative;
+  display: inline-block;
+  color: #0ff;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+  clip: rect(0, 900px, 0, 0);
+}
+
+.glitch::before {
+  left: 3px;
+  text-shadow: -3px 0 #f0f;
+  animation: glitch-anim 2.5s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+  left: -3px;
+  text-shadow: -3px 0 #0ff;
+  animation: glitch-anim-2 3.5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+  0% { clip: rect(20px, 9999px, 86px, 0); }
+  10% { clip: rect(6px, 9999px, 10px, 0); }
+  20% { clip: rect(89px, 9999px, 9px, 0); }
+  30% { clip: rect(31px, 9999px, 17px, 0); }
+  40% { clip: rect(37px, 9999px, 82px, 0); }
+  50% { clip: rect(78px, 9999px, 5px, 0); }
+  60% { clip: rect(35px, 9999px, 73px, 0); }
+  100% { clip: rect(10px, 9999px, 5px, 0); }
+}
+
+@keyframes glitch-anim-2 {
+  0% { clip: rect(65px, 9999px, 100px, 0); }
+  10% { clip: rect(52px, 9999px, 74px, 0); }
+  20% { clip: rect(79px, 9999px, 85px, 0); }
+  30% { clip: rect(75px, 9999px, 5px, 0); }
+  40% { clip: rect(67px, 9999px, 61px, 0); }
+  50% { clip: rect(14px, 9999px, 79px, 0); }
+  100% { clip: rect(50px, 9999px, 30px, 0); }
+}
+
+.border-glitch {
+  border: 4px solid #0ff;
+  box-shadow: 6px 6px 0 rgba(255, 0, 255, 0.8), -6px -6px 0 rgba(0, 255, 255, 0.3);
+  position: relative;
+}
+
+.border-glitch::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border: 2px dashed #f0f;
+  z-index: -1;
+  animation: border-flicker 0.2s infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes border-flicker {
+  0% { opacity: 0.5; transform: translate(2px, -2px); }
+  100% { opacity: 1; transform: translate(-2px, 2px); }
+}
+
+/* Custom terminal inputs */
+input[type=range] {
+  -webkit-appearance: none;
+  background: transparent;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 16px;
+  width: 8px;
+  background: #f0f;
+  cursor: ew-resize;
+  margin-top: -6px;
+  border-radius: 0;
+}
+input[type=range]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 4px;
+  cursor: pointer;
+  background: #0ff;
+}
